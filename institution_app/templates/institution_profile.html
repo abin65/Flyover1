@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+{% extends 'institution_index_page.html' %}
+{% load static %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<section class="p-4">
+    <h2 class="text-dark font-weight-bold mb-4">Institution Profile</h2>
+
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+
+            <div class="card p-4">
+
+                <!-- Top Profile Header -->
+                <div class="d-flex align-items-center mb-4">
+                    {% if inst.institution_image_logo %}
+                        <img src="{{ inst.institution_image_logo.url }}" width="90" height="90"
+                             style="border-radius:8px; object-fit:cover; margin-right:15px;">
+                    {% else %}
+                        <img src="{% static 'institution_dashboard/images/logo-mini.svg' %}" width="90" height="90"
+                             style="border-radius:8px; margin-right:15px;">
+                    {% endif %}
+
+                    <div>
+                        <h3 class="font-weight-bold mb-1">{{ inst.institution_name }}</h3>
+                        <span class="text-muted">{{ inst.institution_city }}, {{ inst.institution_country }}</span>
+                    </div>
+                </div>
+
+                <hr>
+
+                <!-- Profile details -->
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Email</label>
+                        <div class="font-weight-bold">{{ inst.institution_email }}</div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Phone</label>
+                        <div class="font-weight-bold">{{ inst.institution_phone }}</div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">Country</label>
+                        <div class="font-weight-bold">{{ inst.institution_country }}</div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="text-muted small">City</label>
+                        <div class="font-weight-bold">{{ inst.institution_city }}</div>
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+                        <label class="text-muted small">Address</label>
+                        <div class="font-weight-bold">{{ inst.institution_address }}</div>
+                    </div>
+
+                    <div class="col-md-12">
+                        <label class="text-muted small">About Institution</label>
+                        <p>{{ inst.institution_description }}</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+
+</body>
+</html>
+{% endblock %}

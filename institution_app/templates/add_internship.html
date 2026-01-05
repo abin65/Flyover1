@@ -1,0 +1,74 @@
+{% extends "institution_index_page.html" %}
+{% load static %}
+{% block content %}
+
+<div class="main-panel">
+    <div class="content-wrapper">
+
+        <div class="col-md-8 mx-auto">
+            <div class="card p-4">
+
+                <h3 class="font-weight-bold mb-4">Add New Internship</h3>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- Title -->
+                    <div class="form-group mb-3">
+                        <label><b>Internship Title</b></label>
+                        <input type="text" name="internship_title" class="form-control"
+                               placeholder="Eg: Data Analyst Internship" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group mb-3">
+                        <label><b>Description</b></label>
+                        <textarea name="internship_description" class="form-control" rows="4"
+                                  placeholder="Responsibilities, tools, etc." required></textarea>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group mb-3">
+                        <label><b>Location</b></label>
+                        <input type="text" name="internship_location" class="form-control"
+                               placeholder="Eg: Germany / Remote" required>
+                    </div>
+
+                    <!-- Duration -->
+                    <div class="form-group mb-3">
+                        <label><b>Duration</b></label>
+                        <input type="text" name="internship_duration" class="form-control"
+                               placeholder="Eg: 3 Months / 6 Months" required>
+                    </div>
+
+                    <!-- Stipend -->
+                    <div class="form-group mb-3">
+                        <label><b>Stipend</b></label>
+                        <input type="text" name="internship_stipend" class="form-control"
+                               placeholder="Eg: ₹10000 / Unpaid">
+                    </div>
+
+                    <!-- Deadline -->
+                    <div class="form-group mb-3">
+                        <label><b>Deadline</b></label>
+                        <input type="date" name="deadline" class="form-control" required>
+                    </div>
+
+                    <!-- Image -->
+                    <div class="form-group mb-3">
+                        <label><b>Internship Image</b></label>
+                        <input type="file" name="internship_image" class="form-control">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-3">
+                        Add Internship
+                    </button>
+
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

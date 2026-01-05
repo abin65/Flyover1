@@ -1,0 +1,71 @@
+{% extends "institution_index_page.html" %}
+{% load static %}
+{% block content %}
+
+<div class="main-panel">
+    <div class="content-wrapper">
+
+        <div class="col-md-8 mx-auto">
+            <div class="card p-4">
+
+                <h3 class="font-weight-bold mb-4">Edit Program</h3>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- Program Name -->
+                    <div class="form-group mb-3">
+                        <label><b>Program Name</b></label>
+                        <input type="text" name="program_name" class="form-control"
+                               value="{{ program.program_name }}" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group mb-3">
+                        <label><b>Description</b></label>
+                        <textarea name="program_description" class="form-control" rows="4" required>{{ program.program_description }}</textarea>
+                    </div>
+
+                    <!-- Duration -->
+                    <div class="form-group mb-3">
+                        <label><b>Duration</b></label>
+                        <input type="text" name="program_duration" class="form-control"
+                               value="{{ program.program_duration }}" required>
+                    </div>
+
+                    <!-- Fee -->
+                    <div class="form-group mb-3">
+                        <label><b>Program Fee</b></label>
+                        <input type="number" step="0.01" name="program_fee" class="form-control"
+                               value="{{ program.program_fee }}">
+                    </div>
+
+                    <!-- Current Image -->
+                    <div class="form-group mb-3">
+                        <label><b>Current Image</b></label><br>
+                        {% if program.program_image %}
+                            <img src="{{ program.program_image.url }}"
+                                 style="width:120px;height:90px;object-fit:cover;border-radius:6px;">
+                        {% else %}
+                            <span class="text-muted">No image uploaded</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Upload New Image -->
+                    <div class="form-group mb-3">
+                        <label><b>Change Program Image</b></label>
+                        <input type="file" name="program_image" class="form-control">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+                    <a href="{% url 'view_programs' %}" class="btn btn-secondary mt-3">Cancel</a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

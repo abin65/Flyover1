@@ -1,0 +1,76 @@
+{% extends "institution_index_page.html" %}
+{% load static %}
+{% block content %}
+
+<div class="main-panel">
+    <div class="content-wrapper">
+
+        <div class="col-md-8 mx-auto">
+            <div class="card p-4">
+
+                <h3 class="font-weight-bold mb-4">Add New Job</h3>
+
+                <form method="POST" enctype="multipart/form-data" action="{% url 'add_job' %}">
+                    {% csrf_token %}
+
+                    <!-- JOB TITLE -->
+                    <div class="form-group mb-3">
+                        <label><b>Job Title</b></label>
+                        <input type="text" name="title" class="form-control"
+                               placeholder="title" required>
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <div class="form-group mb-3">
+                        <label><b>Job Description</b></label>
+                        <textarea name="description" class="form-control" rows="4"
+                                  placeholder="job description" required></textarea>
+                    </div>
+
+                    <!-- LOCATION -->
+                    <div class="form-group mb-3">
+                        <label><b>Location</b></label>
+                        <input type="text" name="location" class="form-control"
+                               placeholder="location" required>
+                    </div>
+
+                    <!-- JOB TYPE -->
+                    <div class="form-group mb-3">
+                        <label><b>Job Type</b></label>
+                        <input type="text" name="type" class="form-control"
+                               placeholder="type" required>
+                    </div>
+
+                    <!-- SALARY -->
+                    <div class="form-group mb-3">
+                        <label><b>Salary</b></label>
+                        <input type="text" name="salary" class="form-control"
+                               placeholder="salary">
+                    </div>
+
+                    <!-- DEADLINE -->
+                    <div class="form-group mb-3">
+                        <label><b>Deadline</b></label>
+                        <input type="date" name="deadline" class="form-control" required>
+                    </div>
+
+                    <!-- IMAGE -->
+                    <div class="form-group mb-3">
+                        <label><b>Job Image</b></label>
+                        <input type="file" name="image" class="form-control">
+                    </div>
+
+                    <!-- BUTTON -->
+                    <button type="submit" class="btn btn-primary mt-3">
+                        Add Job
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

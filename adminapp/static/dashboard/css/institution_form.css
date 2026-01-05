@@ -1,0 +1,99 @@
+/* ===== Normal Form Styling (Fix Squeezed Dashboard Layout) ===== */
+
+.form-wrapper {
+    width: 100%;
+    max-width: 500px;            /* Normal form width */
+    margin: 40px auto;           /* Center on page */
+}
+
+.institution-card {
+    width: 100%;
+    border: 1px solid #ccc;      /* Light border */
+    border-radius: 8px;          /* Rounded corners */
+    box-shadow: 0 0 12px rgba(0,0,0,0.15); /* Soft shadow */
+    background: #fff;
+}
+
+.institution-card .card-body {
+    padding: 25px !important;    /* Standard padding */
+}
+
+/* Labels */
+.institution-card label {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+/* Inputs & Textarea */
+.institution-card input.form-control,
+.institution-card textarea.form-control {
+    border-radius: 6px;
+    padding: 10px;
+    border: 1px solid #bbb;
+    font-size: 14px;
+}
+
+.institution-card input::placeholder,
+.institution-card textarea::placeholder {
+    color: #999;
+}
+
+/* File input */
+.institution-card input[type="file"] {
+    margin-top: 5px;
+}
+
+/* Buttons */
+.institution-card .btn-primary {
+    padding: 8px 24px;
+    font-size: 15px;
+}
+
+.institution-card .btn-light {
+    padding: 8px 24px;
+    font-size: 15px;
+}
+
+/* Center Buttons */
+.form-button-group {
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* Dashboard stat card clean design */
+.stat-card {
+    padding: 15px 10px !important;
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    border-radius: 10px;
+}
+
+/* Title text */
+.stat-card h5 {
+    font-size: 15px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+/* Number text */
+.stat-card h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin: 0;
+}
+
+/* Remove unwanted icon blocks */
+.dashboard-progress,
+.item-parent,
+.absolute-center {
+    display: none !important;
+}
+
+/* Card spacing spacing consistent */
+.grid-margin {
+    margin-bottom: 18px;
+}
+

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Institution Dashboard</title>
+
+    <!-- STATIC CSS -->
+    <link rel="stylesheet" href="{% static 'institution_dashboard/vendors/mdi/css/materialdesignicons.min.css' %}">
+    <link rel="stylesheet" href="{% static 'institution_dashboard/vendors/css/vendor.bundle.base.css' %}">
+    <link rel="stylesheet" href="{% static 'institution_dashboard/css/style.css' %}">
+    <link rel="shortcut icon" href="{% static 'institution_dashboard/images/favicon.png' %}" />
+
+    <style>
+        /* Dashboard Card Styling */
+        .card {
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            background: #ffffff;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+            transition: all .25s ease-in-out;
+            border: none;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 14px rgba(0, 0, 0, 0.1);
+        }
+
+        .card h5 {
+            font-size: 17px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #1c1c1c;
+        }
+
+        .card h2 {
+            font-size: 30px;
+            font-weight: 700;
+            margin: 0;
+            color: #000;
+        }
+
+        /* Remove broken icon layout */
+        .dashboard-progress,
+        .item-parent,
+        .absolute-center {
+            display: none !important;
+        }
+
+        .grid-margin {
+            margin-bottom: 18px;
+        }
+
+        .main-panel {
+            padding: 25px 32px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container-scroller">
+
+        <!-- ================= NAVBAR ===================== -->
+<!-- ================= NAVBAR ===================== -->
+<nav class="navbar default-layout-navbar col-lg-12 col-12 p-0 fixed-top d-flex flex-row">
+    <div class="text-center navbar-brand-wrapper d-flex align-items-center justify-content-center">
+        <a class="navbar-brand brand-logo" href="#">
+            <img src="{% static 'institution_dashboard/images/logo.svg' %}" alt="logo" />
+        </a>
+        <a class="navbar-brand brand-logo-mini" href="#">
+            <img src="{% static 'institution_dashboard/images/logo-mini.svg' %}" alt="logo" />
+        </a>
+    </div>
+
+    <div class="navbar-menu-wrapper d-flex align-items-stretch">
+
+        <!-- SEARCH BOX -->
+        <div class="d-flex align-items-center ml-3 mr-auto w-50">
+            <div class="input-group" style="width:100%; max-width:400px;">
+                <div class="input-group-prepend bg-transparent">
+                    <span class="input-group-text border-0">
+                        <i class="mdi mdi-magnify"></i>
+                    </span>
+                </div>
+                <input type="text" class="form-control bg-transparent border-0"
+                       placeholder="Search here...">
+            </div>
+        </div>
+
+        <ul class="navbar-nav navbar-nav-right">
+            <!-- PROFILE -->
+            <li class="nav-item nav-profile dropdown">
+                <a class="nav-link dropdown-toggle" id="profileDropdown" href="#" data-toggle="dropdown">
+                    <div class="nav-profile-img">
+                        <img src="{% static 'institution_dashboard/images/profile.png' %}" alt="image">
+                    </div>
+                    <div class="nav-profile-text">
+                        <p class="mb-1 text-black">{{ inst.institution_name }}</p>
+                    </div>
+                </a>
+                <div class="dropdown-menu navbar-dropdown dropdown-menu-right p-0">
+                    <a class="dropdown-item py-2 d-flex align-items-center" href="{% url 'institution_profile' %}">
+                        <span>Profile</span>
+                        <i class="mdi mdi-account ml-auto"></i>
+                    </a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item py-2 d-flex align-items-center" href="{% url 'institution_logout' %}">
+                        <span>Log Out</span>
+                        <i class="mdi mdi-logout ml-auto"></i>
+                    </a>
+                </div>
+            </li>
+        </ul>
+
+    </div>
+</nav>
+
+        <!-- ================= SIDEBAR ===================== -->
+        <div class="container-fluid page-body-wrapper">
+            <nav class="sidebar sidebar-offcanvas" id="sidebar">
+    <ul class="nav">
+
+        <li class="nav-item nav-category">Institution</li>
+
+        <!-- Dashboard -->
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'int_index_page' %}">
+                <span class="icon-bg"><i class="mdi mdi-view-dashboard menu-icon"></i></span>
+                <span class="menu-title">Dashboard</span>
+            </a>
+        </li>
+
+        <!-- Institution Profile -->
+        <li class="nav-item">
+            <a class="nav-link" href="{% url 'institution_profile' %}">
+                <span class="icon-bg"><i class="mdi mdi-account menu-icon"></i></span>
+                <span class="menu-title">Institution Profile</span>
+            </a>
+        </li>
+
+        <!-- ==================== COURSES ==================== -->
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#coursesMenu" aria-expanded="false">
+                <span class="icon-bg"><i class="mdi mdi-book-open-page-variant menu-icon"></i></span>
+                <span class="menu-title">Courses</span>
+                <i class="menu-arrow"></i>
+            </a>
+            <div class="collapse" id="coursesMenu">
+                <ul class="nav flex-column sub-menu">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'add_course' %}">Add Course</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'view_courses' %}">View / Edit Courses</a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        <!-- ==================== JOBS ==================== -->
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#jobsMenu" aria-expanded="false">
+                <span class="icon-bg"><i class="mdi mdi-briefcase menu-icon"></i></span>
+                <span class="menu-title">Jobs</span>
+                <i class="menu-arrow"></i>
+            </a>
+            <div class="collapse" id="jobsMenu">
+                <ul class="nav flex-column sub-menu">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'add_job' %}">Add Job</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'view_jobs' %}">View / Edit Jobs</a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        <!-- ==================== PROGRAMS ==================== -->
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#programMenu" aria-expanded="false">
+                <span class="icon-bg"><i class="mdi mdi-school menu-icon"></i></span>
+                <span class="menu-title">Programs</span>
+                <i class="menu-arrow"></i>
+            </a>
+            <div class="collapse" id="programMenu">
+                <ul class="nav flex-column sub-menu">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'add_program' %}">Add Program</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'view_programs' %}">View / Edit Programs</a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        <!-- ==================== INTERNSHIPS ==================== -->
+        <li class="nav-item">
+            <a class="nav-link" data-toggle="collapse" href="#internshipMenu" aria-expanded="false">
+                <span class="icon-bg"><i class="mdi mdi-account-tie menu-icon"></i></span>
+                <span class="menu-title">Internships</span>
+                <i class="menu-arrow"></i>
+            </a>
+            <div class="collapse" id="internshipMenu">
+                <ul class="nav flex-column sub-menu">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'add_internship' %}">Add Internship</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'view_internships' %}">View / Edit Internships</a>
+                    </li>
+                </ul>
+            </div>
+        </li>
+
+        <!-- ==================== LOGOUT ==================== -->
+        <li class="nav-item sidebar-user-actions">
+            <div class="sidebar-user-menu">
+                <a href="{% url 'institution_logout' %}" class="nav-link">
+                    <i class="mdi mdi-logout menu-icon"></i>
+                    <span class="menu-title">Log Out</span>
+                </a>
+            </div>
+        </li>
+
+    </ul>
+</nav>
+
+
+            <!-- ================= MAIN BODY ===================== -->
+            <div class="main-panel">
+                <div class="content-wrapper">
+                    {% block content %}
+
+                    <h2 class="text-dark font-weight-bold mb-4">
+                        Institution Dashboard
+                    </h2>
+
+                    <div class="row">
+
+                        <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+                            <div class="card">
+                                <h5>Courses</h5>
+                                <h2>{{ course_count }}</h2>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+                            <div class="card">
+                                <h5>Jobs</h5>
+                                <h2>{{ job_count }}</h2>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+                            <div class="card">
+                                <h5>Internships</h5>
+                                <h2>{{ internship_count }}</h2>
+                            </div>
+                        </div>
+
+                        <div class="col-xl-3 col-lg-6 col-sm-6 grid-margin stretch-card">
+                            <div class="card">
+                                <h5>Programs</h5>
+                                <h2>{{ program_count }}</h2>
+                            </div>
+                        </div>
+
+                    </div>
+                    {% endblock %}
+
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+
+
+    <!-- JS -->
+    <script src="{% static 'institution_dashboard/vendors/js/vendor.bundle.base.js' %}"></script>
+    <script src="{% static 'institution_dashboard/js/off-canvas.js' %}"></script>
+    <script src="{% static 'institution_dashboard/js/misc.js' %}"></script>
+</body>
+
+</html>

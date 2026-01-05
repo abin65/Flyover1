@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+{% extends 'index_page.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="form-wrapper">
+  <div class="card institution-card">
+    <div class="card-body">
+
+      <h4 class="card-title text-center mb-3">Add Abroad-Going Institution</h4>
+      <p class="text-center text-muted mb-4" style="font-size:14px;">Enter institution details below</p>
+
+      <form method="POST" action="{% url 'update_institutions' inst_id=institution.id %}" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group mb-3">
+          <label>Institution Name</label>
+          <input type="text" name="name" class="form-control" placeholder="Enter institution name" required value="{{institution.institution_name}}">
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Institution Email</label>
+          <input type="email" name="email" class="form-control" placeholder="example@mail.com" required value="{{institution.institution_email}}">
+        </div>
+
+         <div class="form-group mb-3">
+          <label>Institution Password</label>
+          <input type="password" name="password" class="form-control" placeholder="password" required value="{{institution.institution_password}}">
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Institution Phone</label>
+          <input type="text" name="phone" class="form-control" placeholder="+91 XXXXX XXXXX" required value="{{institution.institution_phone}}">
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Country</label>
+          <input type="text" name="country" class="form-control" placeholder="Example: Canada, UK, Australia" required value="{{institution.institution_country}}">
+        </div>
+
+        <div class="form-group mb-3">
+          <label>City / Location</label>
+          <input type="text" name="city" class="form-control" placeholder="Enter city name" required value="{{institution.institution_city}}">
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Address</label>
+          <textarea name="address" class="form-control" rows="3" placeholder="Enter full address" required>{{institution.institution_address}}</textarea>
+        </div>
+
+        <div class="form-group mb-3">
+          <label>Description</label>
+          <textarea name="description" class="form-control" rows="4" placeholder="Short description" required>{{institution.institution_description}}</textarea>
+        </div>
+
+        <div class="form-group mb-4">
+          <label>Upload Logo</label>
+          <img src="{{institution.institution_image_logo.url}}" width="50px" height="50px">
+          <input type="file" name="image_logo" class="form-control" required >
+
+        </div>
+
+        <div class="form-button-group">
+          <button type="submit" class="btn btn-primary mr-2">Submit</button>
+          <button type="reset" class="btn btn-light">Cancel</button>
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
+{% endblock %}

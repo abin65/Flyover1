@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+{% extends 'index_page.html' %}
+{% block content %}
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<div class="d-flex justify-content-center">
+  <div class="card" style="width: 95%;">
+    <div class="card-body">
+
+      <h4 class="card-title">Institutions List</h4>
+      <p class="card-description">Manage all added abroad-going institutions</p>
+
+      <div class="table-responsive">
+        <table class="table table-dark">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Institution Name</th>
+              <th>Email</th>
+              <th>Password</th>
+              <th>Phone</th>
+              <th>Country</th>
+              <th>City</th>
+              <th>Address</th>
+              <th>Description</th>
+              <th>Logo</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            {% for inst in data %}
+            <tr>
+              <td>{{ forloop.counter }}</td>
+              <td>{{ inst.institution_name }}</td>
+              <td>{{ inst.institution_email }}</td>
+              <td>{{ inst.institution_password }}</td>
+              <td>{{ inst.institution_phone }}</td>
+              <td>{{ inst.institution_country }}</td>
+              <td>{{ inst.institution_city }}</td>
+
+              <!-- Address with text trimming -->
+              <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                {{ inst.institution_address }}
+              </td>
+
+              <!-- Description trimming -->
+              <td style="max-width: 200px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">
+                {{ inst.institution_description }}
+              </td>
+
+              <!-- Logo -->
+              <td>
+                {% if inst.institution_image_logo %}
+                  <img src="{{ inst.institution_image_logo.url }}" width="55" height="55"
+                       style="object-fit: cover; border-radius: 6px;">
+                {% else %}
+                  <span class="text-muted">No Image</span>
+                {% endif %}
+              </td>
+
+              <td>
+                <a href="{% url 'edit_institutions' institution_id=inst.id %}" class="btn btn-sm btn-primary">Edit</a>
+                <a href="{% url 'delete_institution' i_id=inst.id %}" class="btn btn-sm btn-danger"
+                   onclick="return confirm('Are you sure you want to delete this institution?');">
+                  Delete
+                </a>
+              </td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="10" class="text-center text-muted">No institutions added yet</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+
+</body>
+</html>
+{% endblock %}

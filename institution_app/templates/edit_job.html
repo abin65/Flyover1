@@ -1,0 +1,78 @@
+{% extends "institution_index_page.html" %}
+{% load static %}
+{% block content %}
+
+<div class="content-wrapper">
+    <div class="col-md-8 mx-auto">
+        <div class="card p-4">
+
+            <h3 class="font-weight-bold mb-4">Edit Job</h3>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <!-- Job Title -->
+                <div class="form-group mb-3">
+                    <label><b>Job Title</b></label>
+                    <input type="text" name="title" class="form-control"
+                           value="{{ job.job_title }}" required>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group mb-3">
+                    <label><b>Description</b></label>
+                    <textarea name="description" class="form-control" rows="4" required>
+                        {{ job.job_description }}
+                    </textarea>
+                </div>
+
+                <!-- Location -->
+                <div class="form-group mb-3">
+                    <label><b>Location</b></label>
+                    <input type="text" name="location" class="form-control"
+                           value="{{ job.job_location }}" required>
+                </div>
+
+                <!-- Type -->
+                <div class="form-group mb-3">
+                    <label><b>Job Type</b></label>
+                    <input type="text" name="type" class="form-control"
+                           value="{{ job.job_type }}" required>
+                </div>
+
+                <!-- Salary -->
+                <div class="form-group mb-3">
+                    <label><b>Salary</b></label>
+                    <input type="text" name="salary" class="form-control"
+                           value="{{ job.job_salary }}">
+                </div>
+
+                <!-- Deadline -->
+                <div class="form-group mb-3">
+                    <label><b>Deadline</b></label>
+                    <input type="date" name="deadline" class="form-control"
+                           value="{{ job.deadline|date:'Y-m-d' }}" required>
+                </div>
+
+                <!-- Image -->
+                <div class="form-group mb-3">
+                    <label><b>Job Image</b></label>
+
+                    {% if job.job_image %}
+                        <div class="mb-2">
+                            <img src="{{ job.job_image.url }}" width="90" height="80"
+                                 style="object-fit: cover; border-radius:6px;">
+                        </div>
+                    {% endif %}
+
+                    <input type="file" name="image" class="form-control">
+                </div>
+
+                <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+{% endblock %}

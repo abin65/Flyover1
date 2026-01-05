@@ -1,0 +1,516 @@
+<!doctype html>
+{% load static %}
+<html class="no-js" lang="zxx">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="x-ua-compatible" content="ie=edge">
+    <title>Flyover – Abroad Institutions Platform</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'webapp/img/logo/logo.png' %}">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="{% static 'webapp/css/bootstrap.min.css' %}">
+    <link rel="stylesheet" href="{% static 'webapp/css/owl.carousel.min.css' %}">
+    <link rel="stylesheet" href="{% static 'webapp/css/flaticon.css' %}">
+    <link rel="stylesheet" href="{% static 'webapp/css/slicknav.css' %}">
+    <link rel="stylesheet" href="{% static 'webapp/css/animate.min.css' %}">
+    <link rel="stylesheet" href="{% static 'webapp/css/magnific-popup.css' %}">
+    <link rel="stylesheet" href="{% static 'webapp/css/fontawesome-all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'webapp/css/themify-icons.css' %}">
+    <link rel="stylesheet" href="{% static 'webapp/css/slick.css' %}">
+    <link rel="stylesheet" href="{% static 'webapp/css/nice-select.css' %}">
+    <link rel="stylesheet" href="{% static 'webapp/css/style.css' %}">
+</head>
+
+<body>
+
+<!-- Preloader -->
+<div id="preloader-active">
+    <div class="preloader d-flex align-items-center justify-content-center">
+        <div class="preloader-inner position-relative">
+            <div class="preloader-circle"></div>
+            <div class="preloader-img pere-text">
+                <img src="{% static 'webapp/img/logo/logo.png' %}" alt="">
+            </div>
+        </div>
+    </div>
+</div>
+
+<header>
+    <div class="header-area">
+        <div class="main-header">
+
+            <!-- Top Bar -->
+            <!-- Top Bar -->
+            <div class="header-top top-bg d-none d-lg-block">
+                <div class="container">
+                    <div class="row justify-content-between align-items-center">
+
+                        <div class="col-lg-8">
+                            <div class="header-info-left">
+                                <ul>
+                                    <li>support@flyover.com</li>
+                                    <li>+91 98765 43210</li>
+                                    <li>Kerala, India</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- LOGIN SESSION AREA -->
+                        <div class="col-lg-4">
+                            <div class="header-info-right f-right">
+
+                                {% if request.session.reg_username %}
+                                <ul class="header-social" style="display:flex; gap:15px; align-items:center;">
+
+                                    <li style="color:white;">
+                                        Welcome, {{ request.session.reg_username }}
+                                    </li>
+
+                                    <!-- FAVORITES LINK -->
+                                    <li>
+                                        <a href="{% url 'favorites_page' %}" style="color:#ffd700;">
+                                            ❤️ My Favorites
+                                        </a>
+                                    </li>
+
+                                    <!-- LOGOUT -->
+                                    <li>
+                                        <a href="{% url 'user_logout' %}" style="color:#ffd700;">
+                                            Logout
+                                        </a>
+                                    </li>
+
+                                </ul>
+                                {% else %}
+                                <ul class="header-social">
+                                    <li>
+                                        <a href="{% url 'user_login' %}" style="color:white;">
+                                            User Login
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="{% url 'signup_user' %}" style="color:white;">
+                                            Register
+                                        </a>
+                                    </li>
+                                </ul>
+                                {% endif %}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sticky Header -->
+            <div class="header-bottom header-sticky">
+                <div class="container">
+                    <div class="row align-items-center">
+                        <!-- Logo -->
+                        <div class="col-xl-2 col-lg-2 col-md-1">
+                            <div class="logo">
+                                <a href="{% url 'home_page' %}">
+                                    <img src="{% static 'webapp/img/logo/logo.png' %}" alt="Flyover Logo">
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Menu -->
+                        <div class="col-xl-10 col-lg-10 col-md-10">
+                            <div class="main-menu f-right d-none d-lg-block">
+                                <nav>
+                                    <ul id="navigation">
+                                        <li><a href="{% url 'home_page' %}">Home</a></li>
+                                        <li><a href="{% url 'about_page' %}">About Flyover</a></li>
+
+                                        <li><a href="{% url 'institution_page' %}">Institutions</a></li>
+
+                                        <li><a href="{% url 'opportunities_page' %}">Opportunities</a></li>
+                                        <li><a href="{% url 'countries_page' %}">Countries</a></li>
+                                        <li><a href="{% url 'contact_page' %}">Contact</a></li>
+                                        <li><a href="#">Login</a>
+                                            <ul class="submenu">
+                                                <li><a href="{% url 'admin_login' %}">Admin login</a></li>
+                                                <li><a href="{% url 'institution_login' %}">Institution Login</a></li>
+                                            </ul>
+                                        </li>
+
+                                    </ul>
+                                </nav>
+                            </div>
+                        </div>
+
+                        <!-- Mobile -->
+                        <div class="col-12">
+                            <div class="mobile_menu d-block d-lg-none"></div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</header>
+
+<!-- HERO -->
+<section class="slider-area2">
+    <div class="slider-height2 d-flex align-items-center"
+         style="background:#0d1b2a;">
+        <div class="container text-center">
+            <h2 style="color:white;">{{ inst.institution_name }}</h2>
+            <p style="color:#ddd;">{{ inst.institution_city }}, {{ inst.institution_country }}</p>
+        </div>
+    </div>
+</section>
+
+<!-- DETAILS SECTION -->
+<section class="container py-5">
+
+    <div class="row">
+
+        <!-- LEFT: IMAGE -->
+        <div class="col-lg-5 mb-4">
+            {% if inst.institution_image_logo %}
+            <img src="{{ inst.institution_image_logo.url }}"
+                 class="img-fluid rounded shadow"
+                 alt="{{ inst.institution_name }}">
+            {% else %}
+            <img src="{% static 'webapp/img/placeholder.jpg' %}"
+                 class="img-fluid rounded shadow"
+                 alt="No Image">
+            {% endif %}
+        </div>
+
+        <!-- RIGHT: DETAILS -->
+        <div class="col-lg-7">
+
+            <h3>{{ inst.institution_name }}</h3>
+            <p class="text-muted">
+                <i class="fas fa-map-marker-alt"></i>
+                {{ inst.institution_city }}, {{ inst.institution_country }}
+            </p>
+
+            <hr>
+
+            <p>
+                {{ inst.institution_description }}
+            </p>
+
+            <ul class="list-unstyled mt-4">
+                <li class="mb-2">
+                    <i class="fas fa-envelope text-primary"></i>
+                    <strong>Email:</strong> {{ inst.institution_email }}
+                </li>
+
+                <li class="mb-2">
+                    <i class="fas fa-phone text-success"></i>
+                    <strong>Phone:</strong> {{ inst.institution_phone }}
+                </li>
+
+                <li class="mb-2">
+                    <i class="fas fa-globe text-info"></i>
+                    <strong>Address:</strong> {{ inst.institution_address }}
+                </li>
+            </ul>
+
+            <a href="{% url 'institution_page' %}" class="btn btn-outline-primary mt-3">
+                ← Back to Institutions
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% if request.session.reg_username %}
+
+<!-- ================= COURSES ================= -->
+<section class="container py-5">
+    <h3 class="text-center mb-4">Courses Offered</h3>
+
+    <div class="row justify-content-center">
+        {% for c in courses %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card shadow h-100 text-center">
+
+                {% if c.course_image %}
+                <img src="{{ c.course_image.url }}" class="card-img-top">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5>{{ c.course_name }}</h5>
+                    <p>{{ c.course_description|truncatewords:20 }}</p>
+                    <p><strong>Duration:</strong> {{ c.course_duration }}</p>
+                    <p><strong>Fees:</strong> {{ c.course_fees }}</p>
+
+                    <a href="{% url 'add_favorite_course' c.id %}"
+                       class="btn btn-outline-danger btn-sm mt-2">
+                        ❤️ Add to Favorites
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p class="text-muted text-center">No courses available</p>
+        {% endfor %}
+    </div>
+</section>
+
+
+</div>
+</section>
+
+
+<!-- ================= JOBS ================= -->
+<section class="container py-5">
+    <h3 class="text-center mb-4">Jobs Available</h3>
+
+    <div class="row justify-content-center">
+        {% for j in jobs %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card shadow h-100 text-center">
+
+                {% if j.job_image %}
+                <img src="{{ j.job_image.url }}" class="card-img-top">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5>{{ j.job_title }}</h5>
+                    <p>{{ j.job_description|truncatewords:20 }}</p>
+                    <p><strong>Location:</strong> {{ j.job_location }}</p>
+
+                    <a href="{% url 'add_favorite_job' j.id %}"
+                       class="btn btn-outline-danger btn-sm mt-2">
+                        ❤️ Add to Favorites
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+
+<!-- ================= PROGRAMS ================= -->
+<section class="container py-5">
+    <h3 class="text-center mb-4">Programs Offered</h3>
+
+    <div class="row justify-content-center">
+        {% for p in programs %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card shadow h-100 text-center">
+
+                {% if p.program_image %}
+                <img src="{{ p.program_image.url }}" class="card-img-top">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5>{{ p.program_name }}</h5>
+                    <p>{{ p.program_description|truncatewords:20 }}</p>
+
+                    <a href="{% url 'add_favorite_program' p.id %}"
+                       class="btn btn-outline-danger btn-sm mt-2">
+                        ❤️ Add to Favorites
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+
+<!-- ================= INTERNSHIPS ================= -->
+<section class="container py-5">
+    <h3 class="text-center mb-4">Internships Available</h3>
+
+    <div class="row justify-content-center">
+        {% for i in internships %}
+        <div class="col-lg-4 col-md-6 mb-4">
+            <div class="card shadow h-100 text-center">
+
+                {% if i.internship_image %}
+                <img src="{{ i.internship_image.url }}" class="card-img-top">
+                {% endif %}
+
+                <div class="card-body">
+                    <h5>{{ i.internship_title }}</h5>
+                    <p>{{ i.internship_description|truncatewords:20 }}</p>
+
+                    <a href="{% url 'add_favorite_internship' i.id %}"
+                       class="btn btn-outline-danger btn-sm mt-2">
+                        ❤️ Add to Favorites
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+
+{% else %}
+
+<!-- ================= LOGIN WARNING ================= -->
+<section class="container py-5">
+    <div class="alert alert-warning text-center">
+        Please <a href="{% url 'user_login' %}">login</a> to view and save courses, jobs, programs & internships.
+    </div>
+</section>
+
+{% endif %}
+
+{% if request.session.reg_username %}
+
+<!-- ================= FEEDBACK SECTION ================= -->
+<section class="container py-5">
+    <h3 class="text-center mb-4">Student Feedback</h3>
+
+    <div class="row justify-content-center">
+
+        <!-- FEEDBACK FORM -->
+        <div class="col-lg-6 mb-4">
+            <div class="card shadow p-4">
+                <h5 class="mb-3 text-center">Share Your Experience</h5>
+
+                <form method="post" action="{% url 'add_feedback' inst.id %}">
+                    {% csrf_token %}
+
+                    <div class="form-group">
+                        <label>Rating (1–5)</label>
+                        <input type="number" name="rating" class="form-control" min="1" max="5" required>
+                    </div>
+
+                    <div class="form-group mt-2">
+                        <label>Comment</label>
+                        <textarea name="comment" class="form-control" required></textarea>
+                    </div>
+
+                    <button class="btn btn-primary mt-3">Submit Feedback</button>
+                </form>
+
+            </div>
+        </div>
+
+        <!-- FEEDBACK LIST -->
+        <div class="col-lg-6">
+            <div class="card shadow p-4">
+                <h5 class="mb-3 text-center">What Students Say</h5>
+
+                {% for f in feedbacks %}
+                <div class="border-bottom pb-3 mb-3">
+                    <strong>{{ f.user_username }}</strong>
+                    <span class="text-warning">
+                        ⭐ {{ f.rating }}/5
+                    </span>
+                    <p class="mb-1">{{ f.comment }}</p>
+                    <small class="text-muted">{{ f.created_at }}</small>
+                </div>
+                {% empty %}
+                <p class="text-muted text-center">
+                    No feedback yet. Be the first!
+                </p>
+                {% endfor %}
+            </div>
+        </div>
+
+    </div>
+</section>
+
+{% else %}
+
+<section class="container py-5">
+    <div class="alert alert-warning text-center">
+        Please <a href="{% url 'user_login' %}">login</a> to give feedback.
+    </div>
+</section>
+
+{% endif %}
+
+
+<!-- FOOTER -->
+<footer>
+    <div class="footer-area footer-padding footer-bg"
+         data-background="{% static 'webapp/img/service/footer_bg.jpg' %}">
+        <div class="container">
+            <div class="row d-flex justify-content-between">
+
+                <div class="col-xl-3 col-lg-3 col-md-5 col-sm-6">
+                    <div class="single-footer-caption mb-50">
+                        <div class="footer-logo">
+                            <a href="#"><img src="{% static 'webapp/img/logo/logo.png' %}" alt=""></a>
+                        </div>
+                        <p>Flyover helps students discover abroad institutions, courses, jobs, and programs easily.</p>
+                    </div>
+                </div>
+
+                <div class="col-xl-2 col-lg-3 col-md-3 col-sm-5">
+                    <div class="single-footer-caption mb-50">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="#">About Flyover</a></li>
+                            <li><a href="#">Institutions</a></li>
+                            <li><a href="#">Courses</a></li>
+                            <li><a href="#">Contact</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-xl-3 col-lg-3 col-md-4 col-sm-7">
+                    <div class="single-footer-caption mb-50">
+                        <h4>Explore</h4>
+                        <ul>
+                            <li><a href="#">Jobs</a></li>
+                            <li><a href="#">Internships</a></li>
+                            <li><a href="#">Programs</a></li>
+                            <li><a href="#">Countries</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="row pt-padding">
+                <div class="col-xl-7 col-lg-7 col-md-7">
+                    <div class="footer-copy-right">
+                        <p>© {{ now.year }} Flyover | All Rights Reserved</p>
+                    </div>
+                </div>
+
+                <div class="col-xl-5 col-lg-5 col-md-5">
+                    <div class="footer-social f-right">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-behance"></i></a>
+                        <a href="#"><i class="fas fa-globe"></i></a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</footer>
+
+<!-- JS -->
+<script src="{% static 'webapp/js/vendor/jquery-1.12.4.min.js' %}"></script>
+<script src="{% static 'webapp/js/popper.min.js' %}"></script>
+<script src="{% static 'webapp/js/bootstrap.min.js' %}"></script>
+<script src="{% static 'webapp/js/jquery.slicknav.min.js' %}"></script>
+<script src="{% static 'webapp/js/owl.carousel.min.js' %}"></script>
+<script src="{% static 'webapp/js/slick.min.js' %}"></script>
+<script src="{% static 'webapp/js/wow.min.js' %}"></script>
+<script src="{% static 'webapp/js/jquery.magnific-popup.js' %}"></script>
+<script src="{% static 'webapp/js/jquery.scrollUp.min.js' %}"></script>
+<script src="{% static 'webapp/js/jquery.nice-select.min.js' %}"></script>
+<script src="{% static 'webapp/js/plugins.js' %}"></script>
+<script src="{% static 'webapp/js/main.js' %}"></script>
+
+</body>
+</html>
+

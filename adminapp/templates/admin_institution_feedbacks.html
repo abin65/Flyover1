@@ -1,0 +1,60 @@
+{% extends 'index_page.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="mb-4">Institution Feedbacks</h3>
+
+    <div class="table-responsive">
+        <table class="table table-dark table-bordered">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>User</th>
+                    <th>Institution</th>
+                    <th>Type</th>
+                    <th>Item Name</th>
+                    <th>Rating</th>
+                    <th>Comment</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for f in feedbacks %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ f.user_name }}</td>
+                    <td>{{ f.institution.institution_name }}</td>
+
+                    <td>
+                        {% if f.course %} Course
+                        {% elif f.job %} Job
+                        {% elif f.program %} Program
+                        {% elif f.internship %} Internship
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        {% if f.course %} {{ f.course.course_name }}
+                        {% elif f.job %} {{ f.job.job_title }}
+                        {% elif f.program %} {{ f.program.program_name }}
+                        {% elif f.internship %} {{ f.internship.internship_title }}
+                        {% endif %}
+                    </td>
+
+                    <td>{{ f.rating }}/5</td>
+                    <td>{{ f.comment }}</td>
+                    <td>{{ f.created_at|date:"d M Y" }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8" class="text-center text-muted">
+                        No feedback available
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}

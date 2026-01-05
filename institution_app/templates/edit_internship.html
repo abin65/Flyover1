@@ -1,0 +1,86 @@
+{% extends "institution_index_page.html" %}
+{% load static %}
+{% block content %}
+
+<div class="main-panel">
+    <div class="content-wrapper">
+
+        <div class="col-md-8 mx-auto">
+            <div class="card p-4">
+
+                <h3 class="font-weight-bold mb-4">Edit Internship</h3>
+
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+
+                    <!-- Internship Title -->
+                    <div class="form-group mb-3">
+                        <label><b>Internship Title</b></label>
+                        <input type="text" name="internship_title" class="form-control"
+                               value="{{ internship.internship_title }}" required>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="form-group mb-3">
+                        <label><b>Description</b></label>
+                        <textarea name="internship_description" class="form-control"
+                                  rows="4" required>{{ internship.internship_description }}</textarea>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group mb-3">
+                        <label><b>Location</b></label>
+                        <input type="text" name="internship_location" class="form-control"
+                               value="{{ internship.internship_location }}" required>
+                    </div>
+
+                    <!-- Duration -->
+                    <div class="form-group mb-3">
+                        <label><b>Duration</b></label>
+                        <input type="text" name="internship_duration" class="form-control"
+                               value="{{ internship.internship_duration }}" required>
+                    </div>
+
+                    <!-- Stipend -->
+                    <div class="form-group mb-3">
+                        <label><b>Stipend</b></label>
+                        <input type="text" name="internship_stipend" class="form-control"
+                               value="{{ internship.internship_stipend }}">
+                    </div>
+
+                    <!-- Deadline -->
+                    <div class="form-group mb-3">
+                        <label><b>Deadline</b></label>
+                        <input type="date" name="deadline" class="form-control"
+                               value="{{ internship.deadline|date:'Y-m-d' }}" required>
+                    </div>
+
+                    <!-- Current Image -->
+                    <div class="form-group mb-3">
+                        <label><b>Current Image</b></label><br>
+                        {% if internship.internship_image %}
+                            <img src="{{ internship.internship_image.url }}"
+                                 style="width:130px; height:90px; object-fit:cover; border-radius:6px;">
+                        {% else %}
+                            <span class="text-muted">No Image Uploaded</span>
+                        {% endif %}
+                    </div>
+
+                    <!-- Upload New Image -->
+                    <div class="form-group mb-3">
+                        <label><b>Change Internship Image</b></label>
+                        <input type="file" name="internship_image" class="form-control">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary mt-3">Save Changes</button>
+                    <a href="{% url 'view_internships' %}" class="btn btn-secondary mt-3">Cancel</a>
+
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+{% endblock %}

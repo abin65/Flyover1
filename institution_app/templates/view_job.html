@@ -1,0 +1,66 @@
+{% extends "institution_index_page.html" %}
+{% load static %}
+{% block content %}
+
+<div class="content-wrapper">
+
+    <h2 class="text-dark font-weight-bold mb-4 text-center">Job Listings</h2>
+
+    <div class="job-card-container">
+        <div class="card p-4">
+
+            {% if jobs %}
+            <table class="table job-table">
+                <thead class="thead-dark">
+                <tr>
+                    <th>#</th>
+                    <th>Job Title</th>
+                    <th>Location</th>
+                    <th>Type</th>
+                    <th>Salary</th>
+                    <th>Deadline</th>
+                    <th>Image</th>
+                    <th style="width:160px;">Actions</th>
+                </tr>
+                </thead>
+
+                <tbody>
+                {% for job in jobs %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ job.job_title }}</td>
+                    <td>{{ job.job_location }}</td>
+                    <td>{{ job.job_type }}</td>
+                    <td>₹{{ job.job_salary }}</td>
+                    <td>{{ job.deadline|date:"d-m-Y" }}</td>
+
+                    <td>
+                        {% if job.job_image %}
+                            <img src="{{ job.job_image.url }}"
+                                 class="job-img">
+                        {% else %}
+                            <span class="text-muted">No Image</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{% url 'edit_job' job.id %}" class="btn btn-primary btn-sm">Edit</a>
+                        <a href="{% url 'delete_job' job.id %}"
+                           onclick="return confirm('Delete this job?');"
+                           class="btn btn-danger btn-sm">Delete</a>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+
+            </table>
+            {% else %}
+            <p class="text-center text-muted mb-0">No jobs added yet.</p>
+            {% endif %}
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
